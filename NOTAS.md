@@ -16,3 +16,7 @@
 - Rascunho das 5 telas feito e salvo em docs/
 - Telas: painel da professora, registrar aula, ficha do aluno, biblioteca, área do aluno
 - Próxima: S4 — revisar as telas com a Izabella e fechar o escopo do MVP
+
+## Sessão 4 — 01/12/2026
+- Izabella aprovou as telas e o escopo do MVP sem mudanças
+- Próxima: S5 — Django Girls: instalar Python, criar o ambiente virtual e o primeiro projeto Django
