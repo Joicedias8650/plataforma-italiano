@@ -34,6 +34,15 @@ DEBUG = os.environ.get("DJANGO_DEBUG", "1") == "1"
 # Endereços permitidos, separados por vírgula (ex.: "isa.pythonanywhere.com").
 ALLOWED_HOSTS = os.environ.get("DJANGO_ALLOWED_HOSTS", "localhost,127.0.0.1").split(",")
 
+# Formulários enviados pelo site publicado (https) são aceitos.
+CSRF_TRUSTED_ORIGINS = [
+    f"https://{host}" for host in ALLOWED_HOSTS if host not in ("localhost", "127.0.0.1")
+]
+
+# No servidor (DEBUG desligado), os cookies de login só viajam por https.
+SESSION_COOKIE_SECURE = not DEBUG
+CSRF_COOKIE_SECURE = not DEBUG
+
 
 # Application definition
 
