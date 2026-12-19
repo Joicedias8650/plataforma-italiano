@@ -5,7 +5,7 @@ A1, A2, B1, B2, C1
 
 ## Nível piloto: A1
 
-### Unidade 1 — Prmi contatti
+### Unidade 1 — Primi contatti
 1. Lição: Saudações — Objetivo: cumprimentar e se despedir em situações formais e informais — Material: a preencher
 2. Lição: Apresentar-se — Objetivo: dizer nome, idade e de onde é — Material: a preencher
 3. Lição: As horas — Objetivo: perguntar e dizer as horas ("Che ore sono?") — Material: a preencher
