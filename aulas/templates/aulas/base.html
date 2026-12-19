@@ -1,0 +1,29 @@
+{% load static %}<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block titulo %}Plataforma Italiano{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'aulas/estilo.css' %}">
+</head>
+<body>
+  <header class="topo">
+    <div class="topo-dentro">
+      <a class="marca" href="{% url 'inicio' %}">Plataforma <span>Italiano</span></a>
+      {% if user.is_authenticated %}
+        <nav class="menu">
+          {% if user.is_staff %}
+            <a href="{% url 'painel' %}" class="{% if menu == 'alunos' %}ativo{% endif %}">Alunos</a>
+            <a href="{% url 'biblioteca' %}" class="{% if menu == 'biblioteca' %}ativo{% endif %}">Biblioteca</a>
+          {% endif %}
+          {# Sair precisa ser um formulário (POST) por segurança #}
+          <form method="post" action="{% url 'sair' %}">{% csrf_token %}<button type="submit">Sair</button></form>
+        </nav>
+      {% endif %}
+    </div>
+  </header>
+  <main class="pagina {% block classe_pagina %}{% endblock %}">
+    {% block conteudo %}{% endblock %}
+  </main>
+</body>
+</html>

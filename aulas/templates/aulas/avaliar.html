@@ -1,0 +1,22 @@
+{% extends "aulas/base.html" %}
+{% block classe_pagina %}pagina-estreita{% endblock %}
+{% block conteudo %}
+<a class="voltar" href="{% url 'ficha_aluno' aluno.pk %}">← Voltar para a ficha</a>
+<h1>Avaliação de {{ mes|date:"F"|lower }} · {{ aluno.nome }}</h1>
+<p class="sub">Dê uma nota de 1 a 5 para cada habilidade.</p>
+<form method="post" class="caixa">
+  {% csrf_token %}
+  <div class="notas">
+    {% for campo in form %}
+    <div class="campo">
+      <label class="titulo-campo" for="{{ campo.id_for_label }}">{{ campo.label|capfirst }}</label>
+      {{ campo }}{{ campo.errors }}
+    </div>
+    {% endfor %}
+  </div>
+  <div class="acoes">
+    <a class="botao botao-claro" href="{% url 'ficha_aluno' aluno.pk %}">Cancelar</a>
+    <button class="botao" type="submit">Salvar avaliação</button>
+  </div>
+</form>
+{% endblock %}

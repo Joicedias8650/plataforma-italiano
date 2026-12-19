@@ -1,0 +1,54 @@
+{% extends "aulas/base.html" %}
+{% block classe_pagina %}pagina-estreita{% endblock %}
+{% block conteudo %}
+<a class="voltar" href="{% url 'painel' %}">← Voltar para alunos</a>
+<h1>Registrar aula · {{ aluno.nome }}</h1>
+<p class="sub">Só a lição é obrigatória. O resto é opcional.</p>
+
+<form method="post" class="caixa">
+  {% csrf_token %}
+  {{ form.non_field_errors }}
+  <div class="linha-2">
+    <div class="campo">
+      <label class="titulo-campo" for="{{ form.licao.id_for_label }}">Lição dada</label>
+      {{ form.licao }}{{ form.licao.errors }}
+    </div>
+    <div class="campo">
+      <label class="titulo-campo" for="{{ form.data.id_for_label }}">Data</label>
+      {{ form.data }}{{ form.data.errors }}
+    </div>
+  </div>
+
+  <div class="campo">
+    <span class="titulo-campo"><strong>Presença</strong></span>
+    <div class="opcoes">
+      {% for opcao in form.presente %}<label>{{ opcao.tag }} {{ opcao.choice_label }}</label>{% endfor %}
+    </div>
+  </div>
+
+  <div class="campo">
+    <label class="titulo-campo" for="{{ form.dever.id_for_label }}">Dever de casa <span class="opcional">(opcional)</span></label>
+    {{ form.dever }}
+  </div>
+
+  <div class="campo">
+    <label class="titulo-campo" for="{{ form.nota.id_for_label }}">Nota rápida <span class="opcional">(opcional)</span></label>
+    {{ form.nota }}
+  </div>
+
+  <div class="campo">
+    <span class="titulo-campo"><strong>Dificuldades</strong> <span class="opcional">(opcional)</span></span>
+    <div class="opcoes">
+      <label>{{ form.dif_pronuncia }} Pronúncia</label>
+      <label>{{ form.dif_gramatica }} Gramática</label>
+      <label>{{ form.dif_vocabulario }} Vocabulário</label>
+      <label>{{ form.dif_conversacao }} Conversação</label>
+    </div>
+  </div>
+
+  <div class="acoes">
+    <a class="botao botao-claro" href="{% url 'painel' %}">Cancelar</a>
+    <button class="botao" type="submit">Salvar aula</button>
+  </div>
+</form>
+{% endblock %}

@@ -1,0 +1,45 @@
+{% extends "aulas/base.html" %}
+{% block classe_pagina %}celular{% endblock %}
+{% block conteudo %}
+<h1 style="margin-bottom:20px">Ciao, {{ aluno.primeiro_nome }}!</h1>
+
+<div class="pilha">
+  {% if proxima %}
+  <a class="destaque" href="{% url 'licao_aluno' proxima.pk %}" style="color:#fff;text-decoration:none">
+    <div class="rotulo">Próxima aula{% if aluno.horario %} · {{ aluno.horario }}{% endif %}</div>
+    <strong>{{ proxima.titulo }}</strong>
+    Unità {{ proxima.unidade.numero }} — {{ proxima.unidade.nome }}
+  </a>
+  {% else %}
+  <div class="destaque"><strong>Parabéns!</strong>Você concluiu todas as lições do {{ aluno.nivel }}.</div>
+  {% endif %}
+
+  {% if dever %}
+  <section class="caixa">
+    <div class="rotulo">Dever de casa <span style="text-transform:none">(opcional)</span></div>
+    <p style="margin-bottom:0">{{ dever|linebreaksbr }}</p>
+  </section>
+  {% endif %}
+
+  <section class="caixa">
+    <h2>Lições que você já viu</h2>
+    {% if vistas %}
+    <ul class="lista-licoes">
+      {% for aula in vistas %}
+      <li><a href="{% url 'licao_aluno' aula.licao.pk %}">
+        <span>{{ aula.licao.titulo }}<small>{{ aula.data|date:"d/m" }} · vídeo e material</small></span><span>›</span>
+      </a></li>
+      {% endfor %}
+    </ul>
+    {% else %}
+    <p class="cinza" style="margin:0">Suas lições vão aparecer aqui depois da primeira aula.</p>
+    {% endif %}
+  </section>
+
+  <section class="caixa resumo">
+    <h2>Seu progresso</h2>
+    <div><span>Aulas feitas</span><strong>{{ vistas|length }}</strong></div>
+    <div><span>Nível</span><strong>{{ aluno.nivel }}</strong></div>
+  </section>
+</div>
+{% endblock %}

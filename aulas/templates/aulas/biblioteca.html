@@ -1,0 +1,40 @@
+{% extends "aulas/base.html" %}
+{% block conteudo %}
+<div class="cabecalho">
+  <h1>Biblioteca</h1>
+  <a class="botao" href="{% url 'admin:aulas_licao_add' %}">+ Nova lição</a>
+</div>
+
+<div class="biblioteca">
+  <section class="caixa">
+    <nav class="niveis">
+      {% for n in niveis %}
+        <a href="{% url 'biblioteca_nivel' n.codigo %}" class="{% if n == nivel %}ativo{% endif %}">{{ n.codigo }}</a>
+      {% endfor %}
+    </nav>
+    {% for unidade in unidades %}
+    <div class="unidade">
+      <h3>Unità {{ unidade.numero }} — {{ unidade.nome }}</h3>
+      <ol>
+        {% for l in unidade.licoes.all %}
+        <li><a href="{% url 'biblioteca_licao' nivel.codigo l.pk %}" class="{% if l == licao %}ativo{% endif %}">{{ l.titulo }}</a></li>
+        {% endfor %}
+      </ol>
+    </div>
+    {% empty %}
+    <p class="cinza">Ainda não há unidades no {{ nivel }}.</p>
+    {% endfor %}
+  </section>
+
+  <section class="caixa">
+    {% if licao %}
+      <div class="rotulo">{{ nivel }} · Unità {{ licao.unidade.numero }} · Lição {{ licao.ordem }}</div>
+      <h1 style="margin-bottom:20px">{{ licao.titulo }}</h1>
+      {% include "aulas/_licao_conteudo.html" %}
+      <a class="botao botao-claro" href="{% url 'admin:aulas_licao_change' licao.pk %}">Editar lição</a>
+    {% else %}
+      <p class="cinza">Escolha uma lição à esquerda.</p>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}

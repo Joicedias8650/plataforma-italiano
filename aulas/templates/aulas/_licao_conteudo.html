@@ -1,0 +1,20 @@
+{# Conteúdo de uma lição: usado na biblioteca e na área do aluno #}
+<div class="bloco"><h4>Objetivo</h4><p>{{ licao.objetivo }}</p></div>
+
+<div class="bloco">
+  <h4>Vídeos e áudios</h4>
+  {% if licao.video or licao.audio %}
+    {% if licao.video %}<a class="link-midia" href="{{ licao.video }}" target="_blank" rel="noopener">▶ Vídeo</a>{% endif %}
+    {% if licao.audio %}<a class="link-midia" href="{{ licao.audio }}" target="_blank" rel="noopener">♪ Áudio</a>{% endif %}
+  {% else %}<p class="cinza">A preencher</p>{% endif %}
+</div>
+
+<div class="bloco">
+  <h4>Material</h4>
+  {% if licao.material %}<a class="link-midia" href="{{ licao.material }}" target="_blank" rel="noopener">Abrir material</a>
+  {% else %}<p class="cinza">A preencher</p>{% endif %}
+</div>
+
+{% if licao.referencia_livro %}<div class="bloco"><h4>Referência do livro</h4><p>{{ licao.referencia_livro }}</p></div>{% endif %}
+{% if licao.dever_padrao %}<div class="bloco"><h4>Dever de casa <span class="opcional">(opcional)</span></h4><p>{{ licao.dever_padrao|linebreaksbr }}</p></div>{% endif %}
+{% if licao.exercicios_extras %}<div class="bloco"><h4>Exercícios extras</h4><p>{{ licao.exercicios_extras|linebreaksbr }}</p></div>{% endif %}

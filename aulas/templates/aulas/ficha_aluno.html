@@ -1,0 +1,71 @@
+{% extends "aulas/base.html" %}
+{% block conteudo %}
+<a class="voltar" href="{% url 'painel' %}">← Voltar para alunos</a>
+<div class="cabecalho">
+  <div>
+    <h1>{{ aluno.nome }}</h1>
+    <div class="etiquetas">
+      <span class="etiqueta {% if aluno.status == 'ativo' %}verde{% endif %}">{{ aluno.get_status_display }}</span>
+      <span class="etiqueta">Nível {{ aluno.nivel }}</span>
+      {% if aluno.horario %}<span class="etiqueta">{{ aluno.horario }}</span>{% endif %}
+    </div>
+  </div>
+  <a class="botao" href="{% url 'registrar_aula' aluno.pk %}">Aula dada</a>
+</div>
+
+<div class="ficha">
+  <section class="caixa">
+    <div class="rotulo">Próxima lição</div>
+    <h2>{% if proxima %}{{ proxima }}{% else %}Nível concluído 🎉{% endif %}</h2>
+
+    <h2 style="margin-top:28px">Histórico de aulas</h2>
+    {% if aulas %}
+    <ul class="historico">
+      {% for aula in aulas %}
+      <li>
+        <span class="cinza">{{ aula.data|date:"d/m" }}</span>
+        <div>
+          <strong>{{ aula.licao.titulo }}</strong>
+          <div class="detalhe">
+            {% if not aula.presente %}Faltou{% else %}
+              {% if aula.dever %}Dever: {{ aula.dever|truncatechars:60 }}{% else %}Sem dever{% endif %}
+              {% if aula.dificuldades %} · Dificuldade: {{ aula.dificuldades|join:", "|lower }}{% endif %}
+              {% if aula.nota %} · {{ aula.nota }}{% endif %}
+            {% endif %}
+          </div>
+        </div>
+      </li>
+      {% endfor %}
+    </ul>
+    {% else %}
+    <p class="cinza">Nenhuma aula registrada ainda.</p>
+    {% endif %}
+  </section>
+
+  <aside class="lateral">
+    <section class="caixa">
+      {% if avaliacao %}
+        <h2>Avaliação de {{ avaliacao.mes|date:"F"|lower }}</h2>
+        <p class="cinza" style="margin:0">Nota de 1 a 5, uma vez por mês</p>
+        <div class="notas">
+          <div class="nota">Fala<strong>{{ avaliacao.fala }}</strong></div>
+          <div class="nota">Escuta<strong>{{ avaliacao.escuta }}</strong></div>
+          <div class="nota">Leitura<strong>{{ avaliacao.leitura }}</strong></div>
+          <div class="nota">Escrita<strong>{{ avaliacao.escrita }}</strong></div>
+        </div>
+      {% else %}
+        <h2>Avaliação do mês</h2>
+        <p class="cinza">Ainda não há avaliação.</p>
+      {% endif %}
+      <p style="margin-bottom:0"><a href="{% url 'avaliar_aluno' aluno.pk %}">Avaliar este mês →</a></p>
+    </section>
+
+    <section class="caixa resumo">
+      <h2>Resumo</h2>
+      <div><span>Aulas dadas</span><strong>{{ resumo.total }}</strong></div>
+      <div><span>Presença</span><strong>{{ resumo.presentes }} de {{ resumo.total }}</strong></div>
+      <div><span>Mais difícil</span><strong>{{ resumo.mais_dificil|default:"—" }}</strong></div>
+    </section>
+  </aside>
+</div>
+{% endblock %}

@@ -1,0 +1,32 @@
+{% extends "aulas/base.html" %}
+{% block conteudo %}
+<h1>{{ saudacao }}</h1>
+<p class="sub">
+  {{ linhas|length }} aluno{{ linhas|length|pluralize }} ativo{{ linhas|length|pluralize }}.
+  A próxima lição de cada um já está calculada.
+</p>
+
+{% if linhas %}
+<table class="tabela">
+  <thead>
+    <tr><th>Aluno</th><th>Nível</th><th>Próxima lição</th><th>Última aula</th><th class="direita">Ação</th></tr>
+  </thead>
+  <tbody>
+    {% for linha in linhas %}
+    <tr>
+      <td><a class="nome" href="{% url 'ficha_aluno' linha.aluno.pk %}">{{ linha.aluno.nome }}</a></td>
+      <td>{{ linha.aluno.nivel }}</td>
+      <td>{% if linha.proxima %}{{ linha.proxima }}{% else %}<span class="cinza">Nível concluído</span>{% endif %}</td>
+      <td class="cinza">{% if linha.ultima %}{{ linha.ultima.data|date:"d/m" }}{% else %}—{% endif %}</td>
+      <td class="direita"><a class="botao" href="{% url 'registrar_aula' linha.aluno.pk %}">Aula dada</a></td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+<p class="dica">Clique no nome para abrir a ficha. "Aula dada" abre o registro com a lição já preenchida.</p>
+{% else %}
+<div class="caixa">
+  <p>Nenhum aluno ativo ainda. Cadastre os alunos em <a href="{% url 'admin:aulas_aluno_add' %}">Administração › Alunos</a>.</p>
+</div>
+{% endif %}
+{% endblock %}

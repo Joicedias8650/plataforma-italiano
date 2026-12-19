@@ -1,0 +1,10 @@
+{% extends "aulas/base.html" %}
+{% block classe_pagina %}celular{% endblock %}
+{% block conteudo %}
+<a class="voltar" href="{% url 'area_aluno' %}">← Voltar</a>
+<div class="caixa">
+  <div class="rotulo">Unità {{ licao.unidade.numero }} — {{ licao.unidade.nome }}</div>
+  <h1 style="margin-bottom:20px">{{ licao.titulo }}</h1>
+  {% include "aulas/_licao_conteudo.html" %}
+</div>
+{% endblock %}
